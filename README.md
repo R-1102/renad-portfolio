@@ -4,7 +4,7 @@ My personal software engineering portfolio, showcasing my professional experienc
 
 ## Live Portfolio
 
-[Visit my portfolio](https://renad-portfolio.vercel.app)
+[Visit my portfolio](https://renad-alhazmi.vercel.app/)
 
 ## Features
 
@@ -59,7 +59,7 @@ Hosted on Vercel with automatic deployments from the main branch.
 
 ## Connect
 
-- Portfolio: [Personal Website](https://renad-portfolio.vercel.app)
+- Portfolio: [Personal Website](https://renad-alhazmi.vercel.app/)
 - GitHub: [R-1102](https://github.com/R-1102)
 
 ---
