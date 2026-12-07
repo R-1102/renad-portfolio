@@ -2,6 +2,10 @@
 
 My personal software engineering portfolio, showcasing my professional experience, selected projects, technical skills, education, and achievements.
 
+## Live Portfolio
+
+[Visit my portfolio](https://renad-portfolio.vercel.app)
+
 ## Features
 
 - English and Arabic content with RTL support
@@ -14,7 +18,7 @@ My personal software engineering portfolio, showcasing my professional experienc
 
 ## Tech Stack
 
-Angular 22 · TypeScript · SCSS · Angular Signals · HTML · CSS
+Angular 22 · TypeScript · SCSS · Angular Signals · HTML · CSS · Vercel
 
 ## Getting Started
 
@@ -46,13 +50,18 @@ src/
 │   └── sections/      # Portfolio sections and project case studies
 ├── index.html         # Page metadata
 └── styles.scss        # Global styles and design tokens
-public/               # Public assets, logos and certificate images
+public/                # Public assets, logos and certificate images
 ```
+
+## Deployment
+
+Hosted on Vercel with automatic deployments from the main branch.
 
 ## Connect
 
+- Portfolio: [Personal Website](https://renad-portfolio.vercel.app)
 - GitHub: [R-1102](https://github.com/R-1102)
 
 ---
 
-Built with Angular, TypeScript
+Built with Angular and TypeScript.
