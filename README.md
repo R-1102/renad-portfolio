@@ -2,8 +2,6 @@
 
 My personal software engineering portfolio, showcasing my professional experience, selected projects, technical skills, education, and achievements.
 
-Built with Angular and TypeScript as part of my ongoing web development learning journey.
-
 ## Features
 
 - English and Arabic content with RTL support
@@ -12,7 +10,7 @@ Built with Angular and TypeScript as part of my ongoing web development learning
 - Technical skills organized by professional experience, applied knowledge, and ongoing learning
 - Education, honors, and professional credentials
 - Keyboard navigation and a command palette
-- Professional contact links
+- Contact links
 
 ## Tech Stack
 
@@ -51,25 +49,10 @@ src/
 public/               # Public assets, logos and certificate images
 ```
 
-## Updating Content
-
-- `src/app/content/profile.ts` — profile links, project metadata, skills and credentials.
-- `src/app/content/en.ts` — English content.
-- `src/app/content/ar.ts` — Arabic content.
-- `src/app/content/types.ts` — shared content models.
-
-## Deployment
-
-The project can be deployed to Vercel using the Angular framework preset.
-
-- Install command: `npm ci`
-- Build command: `npm run build`
-- Output directory: `dist/portfolio/browser`
-
 ## Connect
 
 - GitHub: [R-1102](https://github.com/R-1102)
 
 ---
 
-Built with Angular, TypeScript, curiosity, and coffee.
+Built with Angular, TypeScript
