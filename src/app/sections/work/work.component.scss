@@ -1,0 +1,222 @@
+:host {
+  display: block;
+}
+.section-head h2 {
+  outline: none;
+}
+.projects {
+  display: grid;
+  gap: clamp(88px, 12vw, 168px);
+}
+.project {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(32px, 5vw, 80px);
+  align-items: center;
+  &.flip {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    .visual {
+      order: 2;
+    }
+  }
+}
+.visual {
+  position: relative;
+  min-height: clamp(380px, 38vw, 520px);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
+  overflow: hidden;
+  cursor: pointer;
+  isolation: isolate;
+  transition:
+    transform 0.8s var(--ease),
+    box-shadow 0.6s var(--ease);
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / 0.12), transparent 60%);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  &:hover::after {
+    opacity: 1;
+  }
+  > app-project-visual {
+    position: absolute;
+    inset: 0;
+  }
+}
+.project:hover .visual {
+  box-shadow:
+    inset 0 0 0 1px var(--line-strong),
+    var(--shadow-lg);
+}
+.open-hint {
+  position: absolute;
+  top: 16px;
+  inset-inline-end: 16px;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--bg);
+  transform: scale(0.6);
+  opacity: 0;
+  transition:
+    transform 0.5s var(--ease),
+    opacity 0.3s;
+}
+:root[dir='rtl'] .open-hint app-icon {
+  transform: scaleX(-1);
+}
+.project:hover .open-hint {
+  transform: none;
+  opacity: 1;
+}
+
+.info {
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+}
+.kind {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  font-size: 13.5px;
+  color: var(--ink-3);
+  .idx {
+    color: var(--ink);
+    font-size: 12px;
+  }
+  .period::before {
+    content: '·';
+    margin-inline-end: 10px;
+  }
+}
+.p-name {
+  font-size: clamp(44px, 5.4vw, 76px);
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  font-weight: 580;
+}
+:root[lang='ar'] .p-name {
+  letter-spacing: 0;
+  line-height: 1.2;
+}
+.project[data-slug='nts'] .p-name {
+  width: fit-content;
+  background: linear-gradient(90deg, #2196d3, #6fb6e4);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.project[data-slug='nusuk'] .p-name {
+  width: fit-content;
+  background: linear-gradient(90deg, #8a6a3a, #c9a462);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.project[data-slug='fitness'] .p-name {
+  width: fit-content;
+  background: linear-gradient(90deg, #2f6bff, #22c58b);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.project[data-slug='sawa'] .p-name {
+  width: fit-content;
+  background: linear-gradient(90deg, #ff6f3c, #4a90e2 60%, #7ed6a4);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.tagline {
+  font-size: clamp(22px, 2vw, 28px);
+  line-height: 1.2;
+  color: var(--ink);
+  margin-top: -4px;
+}
+.summary {
+  color: var(--ink-2);
+  max-width: 50ch;
+  text-wrap: pretty;
+}
+.highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.visual.static {
+  cursor: default;
+}
+.role {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  .role-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+  ul {
+    display: grid;
+    gap: 8px;
+  }
+  li {
+    position: relative;
+    padding-inline-start: 18px;
+    color: var(--ink-2);
+    font-size: 15.5px;
+    &::before {
+      content: '';
+      position: absolute;
+      inset-inline-start: 0;
+      top: 0.7em;
+      width: 8px;
+      height: 1px;
+      background: var(--accent);
+    }
+  }
+  .role-note {
+    font-size: 13.5px;
+    color: var(--ink-3);
+  }
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+@media (max-width: 960px) {
+  .project,
+  .project.flip {
+    grid-template-columns: 1fr;
+    .visual {
+      order: 0;
+    }
+  }
+  .visual {
+    min-height: 0;
+    aspect-ratio: 4 / 3.4;
+  }
+}
+@media (max-width: 640px) {
+  .visual {
+    aspect-ratio: auto;
+    min-height: 420px;
+  }
+}

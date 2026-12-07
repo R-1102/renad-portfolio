@@ -1,0 +1,401 @@
+/* Nusuk-inspired: warm gold light, twilight prayer card, soft white surfaces. */
+:host {
+  --gold: #e3b56b;
+  --gold-soft: #f6e3bf;
+  --amber: #c99545;
+  --dusk1: #2c2a57;
+  --dusk2: #6f62a8;
+  --dusk3: #c9a6b8;
+  --dawn: #f1cfa4;
+  --ink: #1f1d2b;
+  --muted: rgb(31 29 43 / 0.5);
+  --line: rgb(31 29 43 / 0.08);
+  --ok: #2f9e62;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  font-size: calc(var(--pw, 220px) / 23);
+  line-height: 1.35;
+  background: linear-gradient(180deg, #e9bf78 0%, #f4dcb2 26%, #fbf3e6 48%, #ffffff 70%);
+  color: var(--ink);
+  font-family: 'Inter Tight Variable', system-ui, sans-serif;
+  text-align: start;
+}
+:host([dir='rtl']) {
+  font-family: 'Noto Kufi Arabic Variable', system-ui, sans-serif;
+  line-height: 1.55;
+}
+.status {
+  display: flex;
+  justify-content: space-between;
+  padding: 1.1em 1.9em 0.4em;
+  font-size: 0.85em;
+  font-weight: 600;
+  direction: ltr;
+}
+.sig {
+  display: flex;
+  gap: 0.18em;
+  align-items: flex-end;
+  i {
+    width: 0.3em;
+    height: 0.7em;
+    background: currentColor;
+    border-radius: 1px;
+  }
+}
+.line {
+  display: block;
+  height: 0.55em;
+  border-radius: 1em;
+  background: var(--ink);
+  opacity: 0.7;
+  &.thin {
+    height: 0.42em;
+    opacity: 0.2;
+  }
+}
+.body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75em;
+  padding: 0.5em 1.1em 0;
+  overflow: hidden;
+}
+.top {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+}
+.avatar {
+  width: 2.2em;
+  height: 2.2em;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #fff6e6, #d9a95e);
+  box-shadow: 0 0 0 0.15em rgb(255 255 255 / 0.8);
+}
+.wallet {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.4em;
+  font-size: 0.78em;
+  font-weight: 600;
+  i {
+    width: 1.1em;
+    height: 0.85em;
+    border: 0.13em solid currentColor;
+    border-radius: 0.2em;
+  }
+}
+.icon-btn {
+  width: 1.2em;
+  height: 1.2em;
+  border: 0.13em solid var(--ink);
+  border-radius: 50%;
+  opacity: 0.7;
+}
+.visit {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  padding: 0.75em 0.8em;
+  border-radius: 1.1em;
+  background: rgb(255 255 255 / 0.88);
+  box-shadow: 0 0.6em 1.4em -1em rgb(120 80 20 / 0.45);
+  &.slim {
+    display: grid;
+    gap: 0.4em;
+  }
+}
+.v-ic {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.5em;
+  height: 2.5em;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fbe3b3, var(--amber));
+  i {
+    width: 40%;
+    height: 40%;
+    border-radius: 50%;
+    border: 0.18em solid #fff;
+  }
+  &.sm {
+    width: 1.9em;
+    height: 1.9em;
+  }
+}
+.v-text {
+  display: grid;
+  small {
+    font-size: 0.7em;
+    color: var(--muted);
+  }
+  b {
+    font-size: 0.9em;
+  }
+}
+.ok {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  font-size: 0.68em;
+  font-weight: 700;
+  color: var(--ok);
+  i {
+    width: 0.8em;
+    height: 0.8em;
+    border-radius: 50%;
+    background: var(--ok);
+    box-shadow: inset 0 0 0 0.2em #e8f6ee;
+  }
+  &.center {
+    justify-self: center;
+  }
+}
+
+/* Twilight prayer card */
+.dusk {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 0.2em;
+  padding: 1.1em 0.8em 0.9em;
+  border-radius: 1.4em;
+  background: linear-gradient(180deg, var(--dusk1) 0%, var(--dusk2) 48%, var(--dusk3) 78%, var(--dawn) 100%);
+  color: #fff;
+  overflow: hidden;
+  text-align: center;
+  &.full {
+    flex: 1;
+    margin: 0;
+    border-radius: 0;
+    align-content: start;
+    padding-top: 2em;
+    gap: 0.4em;
+  }
+}
+.arc {
+  position: absolute;
+  top: 0.9em;
+  left: 8%;
+  width: 84%;
+  color: rgb(255 255 255 / 0.55);
+  &.big {
+    top: 2.8em;
+  }
+  .sun {
+    fill: #ffe2a6;
+    filter: drop-shadow(0 0 4px #ffd58a);
+    offset-path: path('M14 96 A86 86 0 0 1 186 96');
+    animation: travel 9s ease-in-out infinite alternate;
+  }
+}
+@keyframes travel {
+  from {
+    offset-distance: 12%;
+  }
+  to {
+    offset-distance: 30%;
+  }
+}
+.cube {
+  position: relative;
+  width: 1.5em;
+  height: 1.5em;
+  margin: 1.6em 0 0.35em;
+  border-radius: 0.25em;
+  background: #15141f;
+  box-shadow:
+    inset 0 0.35em 0 #e6c27d,
+    0 0 1em rgb(255 226 166 / 0.6);
+}
+.hijri {
+  position: relative;
+  font-size: 0.7em;
+  opacity: 0.8;
+}
+.pr {
+  position: relative;
+  font-size: 1.3em;
+  font-weight: 300;
+  b {
+    font-weight: 700;
+    margin-inline-start: 0.25em;
+  }
+  &.big {
+    font-size: 1.8em;
+  }
+}
+.quick {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.4em;
+  width: 100%;
+  margin-top: 0.7em;
+  span {
+    display: grid;
+    justify-items: center;
+    gap: 0.25em;
+    font-size: 0.66em;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .q {
+    width: 2.4em;
+    height: 2.4em;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.75);
+    position: relative;
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 30%;
+      border: 0.14em solid var(--ink);
+      border-radius: 50% 50% 0.2em 0.2em;
+    }
+  }
+  .q1::after {
+    border-radius: 0.2em;
+    transform: rotate(45deg);
+  }
+  .q2::after {
+    border-radius: 50%;
+  }
+}
+.quran {
+  display: grid;
+  gap: 0.35em;
+  padding: 0.8em;
+  border-radius: 1.1em;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px var(--line);
+  b {
+    font-size: 0.8em;
+    color: var(--muted);
+  }
+}
+
+/* Permit */
+.title {
+  font-weight: 700;
+  font-size: 1.2em;
+}
+.ticket {
+  display: grid;
+  gap: 0.6em;
+  padding: 1em;
+  border-radius: 1.3em;
+  background: rgb(255 255 255 / 0.92);
+  box-shadow: 0 1em 2em -1.4em rgb(120 80 20 / 0.6);
+}
+.t-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  b {
+    font-size: 0.9em;
+  }
+}
+.qr {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.18em;
+  width: 70%;
+  aspect-ratio: 1;
+  margin: 0.3em auto;
+  i {
+    border-radius: 0.12em;
+    background: rgb(31 29 43 / 0.06);
+    &.on {
+      background: var(--ink);
+    }
+  }
+}
+.t-time {
+  justify-self: center;
+  font-size: 0.85em;
+  font-weight: 600;
+}
+
+/* Prayer */
+.compass {
+  position: relative;
+  width: 7em;
+  height: 7em;
+  margin-top: 1em;
+  border-radius: 50%;
+  border: 0.12em solid rgb(255 255 255 / 0.5);
+  box-shadow: 0 0 2em rgb(255 226 166 / 0.35);
+  .needle {
+    position: absolute;
+    left: 50%;
+    top: 12%;
+    width: 0.4em;
+    height: 38%;
+    margin-left: -0.2em;
+    border-radius: 1em;
+    background: linear-gradient(#ffe2a6, rgb(255 226 166 / 0));
+    transform-origin: 50% 100%;
+    animation: seek 6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  }
+}
+@keyframes seek {
+  0% {
+    transform: rotate(-60deg);
+  }
+  45%,
+  90% {
+    transform: rotate(0);
+  }
+  100% {
+    transform: rotate(-60deg);
+  }
+}
+.aligned {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  margin-top: 0.4em;
+  font-size: 0.75em;
+  font-weight: 600;
+  color: var(--ink);
+  i {
+    width: 0.55em;
+    height: 0.55em;
+    border-radius: 50%;
+    background: var(--ok);
+  }
+}
+
+.bottom {
+  display: flex;
+  justify-content: space-around;
+  padding: 0.9em 1em 1.5em;
+  border-top: 1px solid var(--line);
+  background: #fff;
+  span {
+    display: grid;
+    place-items: center;
+    width: 2.6em;
+    height: 2em;
+    border-radius: 1em;
+    color: rgb(31 29 43 / 0.35);
+    &.on {
+      color: var(--amber);
+      background: rgb(227 181 107 / 0.18);
+    }
+  }
+  i {
+    width: 1.1em;
+    height: 1.1em;
+    border: 0.15em solid currentColor;
+    border-radius: 0.3em;
+  }
+}

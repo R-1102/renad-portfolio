@@ -1,0 +1,158 @@
+<div class="backdrop" (click)="ui.closeCase()" aria-hidden="true"></div>
+<div class="dialog" #dialog role="dialog" aria-modal="true" aria-labelledby="cs-title" [attr.data-slug]="project().slug">
+  <div class="topbar">
+    <button class="close" type="button" (click)="ui.closeCase()">
+      <app-icon name="close" [size]="18" /> <span>{{ t().caseStudy.close }}</span> <kbd>Esc</kbd>
+    </button>
+    <p class="crumb"><span class="subtle">{{ t().caseStudy.caseStudy }}</span> · {{ project().name }}</p>
+    <div class="steps">
+      <button class="round" type="button" (click)="ui.stepCase(-1)" [attr.aria-label]="t().caseStudy.prev"><app-icon name="chevronLeft" /></button>
+      <span class="mono subtle" dir="ltr">{{ index() + 1 }} / {{ caseProjects().length }}</span>
+      <button class="round" type="button" (click)="ui.stepCase(1)" [attr.aria-label]="t().caseStudy.next"><app-icon name="chevronRight" /></button>
+    </div>
+  </div>
+
+  <div class="cs-scroller" #scroller (scroll)="onScroll()">
+    @let p = project();
+    <header class="cs-hero container">
+      <p class="kind">{{ p.kind }}@if (p.period) { · {{ p.period }}}</p>
+      <h2 id="cs-title" class="cs-name">{{ p.name }}</h2>
+      <p class="voice cs-tagline">{{ p.tagline }}</p>
+      <div class="cs-meta">
+        <ul class="stack" [attr.aria-label]="t().caseStudy.stack">
+          @for (s of meta().stack; track s) {
+            <li class="chip">{{ s }}</li>
+          }
+        </ul>
+        @if (meta().github; as gh) {
+          <a class="btn btn-primary" [href]="gh" target="_blank" rel="noopener noreferrer"><app-icon name="github" [size]="16" /> {{ t().caseStudy.viewSource }}</a>
+        }
+      </div>
+    </header>
+
+    <div class="container">
+      <div class="cs-visual">
+        <app-project-visual [slug]="p.slug" />
+      </div>
+    </div>
+
+    <div class="container body">
+      <nav class="toc" aria-label="Case study sections">
+        <ul>
+          @for (s of sections(); track s.id) {
+            <li><button type="button" [class.on]="activeSection() === s.id" (click)="jump(s.id)">{{ s.label }}</button></li>
+          }
+        </ul>
+      </nav>
+
+      <div class="content">
+        <section data-cs="overview" class="block two-col">
+          <div>
+            <h3 class="h">{{ t().caseStudy.overview }}</h3>
+            <p class="prose">{{ p.overview }}</p>
+          </div>
+          <div>
+            <h3 class="h">{{ t().caseStudy.problem }}</h3>
+            <p class="prose">{{ p.problem }}</p>
+          </div>
+        </section>
+
+        <section data-cs="contributions" class="block">
+          <h3 class="h">{{ t().caseStudy.contributions }}</h3>
+          <div class="contrib">
+            <div class="mine">
+              <p class="tag mine-tag"><app-icon name="spark" [size]="14" /> {{ p.mineLabel ?? t().caseStudy.mine }}</p>
+              <ul>
+                @for (m of p.contributions.mine; track $index) {
+                  <li><app-icon name="check" [size]="16" /> <span>{{ m }}</span></li>
+                }
+              </ul>
+            </div>
+            @if (p.contributions.team) {
+              <aside class="team">
+                <p class="tag"><app-icon name="layers" [size]="14" /> {{ t().caseStudy.team }}</p>
+                <p>{{ p.contributions.team }}</p>
+              </aside>
+            }
+          </div>
+        </section>
+
+        @if (p.slug === 'sawa') {
+          <section data-cs="journey" class="block">
+            <h3 class="h">{{ t().sawa.journeyTitle }}</h3>
+            <p class="intro">{{ t().sawa.journeyIntro }}</p>
+            <app-sawa-journey />
+          </section>
+          <section data-cs="architecture" class="block">
+            <h3 class="h">{{ t().sawa.archTitle }}</h3>
+            <p class="intro">{{ t().sawa.archIntro }}</p>
+            <app-sawa-architecture />
+          </section>
+          <section data-cs="locale" class="block">
+            <h3 class="h">{{ t().sawa.localeTitle }}</h3>
+            <p class="intro">{{ t().sawa.localeIntro }}</p>
+            <app-sawa-locale />
+          </section>
+        }
+
+        @if (p.slug === 'fitness') {
+          <section data-cs="live" class="block">
+            <h3 class="h">{{ t().fitness.liveTitle }}</h3>
+            <p class="intro">{{ t().fitness.liveIntro }}</p>
+            <app-fitness-live />
+          </section>
+          <section data-cs="screens" class="block">
+            <h3 class="h">{{ t().fitness.screensTitle }}</h3>
+            <p class="intro">{{ t().fitness.screensIntro }}</p>
+            <app-fitness-screens />
+          </section>
+        }
+
+        <section data-cs="challenges" class="block">
+          <h3 class="h">{{ t().caseStudy.challenges }}</h3>
+          <ol class="cards">
+            @for (c of p.challenges; track $index) {
+              <li>
+                <span class="n mono">{{ $index + 1 }}</span>
+                <h4>{{ c.title }}</h4>
+                <p>{{ c.body }}</p>
+              </li>
+            }
+          </ol>
+        </section>
+
+        <section data-cs="decisions" class="block">
+          <h3 class="h">{{ t().caseStudy.decisions }}</h3>
+          <dl class="decisions">
+            @for (d of p.decisions; track $index) {
+              <div>
+                <dt>{{ d.title }}</dt>
+                <dd>{{ d.body }}</dd>
+              </div>
+            }
+          </dl>
+        </section>
+
+        @if (p.outcomes.length) {
+          <section data-cs="outcomes" class="block">
+            <h3 class="h">{{ t().caseStudy.outcomes }}</h3>
+            <ul class="outcomes">
+              @for (o of p.outcomes; track $index) {
+                <li [attr.data-scope]="o.scope">
+                  <span class="scope">{{ t().caseStudy.scope[o.scope] }}</span>
+                  <b>{{ o.value }}</b>
+                  <span class="label">{{ o.label }}</span>
+                </li>
+              }
+            </ul>
+          </section>
+        }
+
+        <button class="next" type="button" (click)="ui.stepCase(1)">
+          <span class="subtle">{{ t().caseStudy.next }}</span>
+          <span class="next-name">{{ nextProject().name }} <app-icon name="arrow" [size]="28" [stroke]="1.4" /></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

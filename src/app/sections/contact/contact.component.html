@@ -1,0 +1,45 @@
+<section class="section contact" id="contact" aria-labelledby="contact-title">
+  <div class="glow" aria-hidden="true"></div>
+  <div class="container">
+    <p class="kicker" reveal>{{ t().contact.kicker }}</p>
+    <h2 class="headline" id="contact-title" tabindex="-1" reveal revealKind="fade">
+      <app-split [text]="t().contact.title" [step]="70" />
+      <em class="voice"><app-split [text]="t().contact.titleEm" [delay]="180" [step]="70" /></em>
+    </h2>
+
+    <div class="grid">
+      <p class="lede" reveal>{{ t().contact.intro }}</p>
+
+        <ul class="channels" reveal [revealDelay]="120">
+          <li>
+            <a class="channel" [href]="'mailto:' + profile.email">
+              <app-icon name="mail" [size]="20" />
+              <span class="c-label">{{ t().contact.channels.email }}</span>
+              <span class="c-value" dir="ltr">{{ profile.email }}</span>
+            </a>
+            <button class="copy" type="button" (click)="ui.copyEmail(t().contact.copied)" [attr.aria-label]="t().contact.copy + ' ' + profile.email">
+              <app-icon name="copy" [size]="16" />
+            </button>
+          </li>
+          <li>
+            <a class="channel" [href]="profile.linkedin" target="_blank" rel="noopener noreferrer">
+              <app-icon name="linkedin" [size]="20" />
+              <span class="c-label">{{ t().contact.channels.linkedin }}</span>
+              <span class="c-value" dir="ltr">in/renad-alhazmi</span>
+              <app-icon class="out" name="arrow-up-right" [size]="18" />
+            </a>
+          </li>
+          <li>
+            <a class="channel" [href]="profile.github" target="_blank" rel="noopener noreferrer">
+              <app-icon name="github" [size]="20" />
+              <span class="c-label">{{ t().contact.channels.github }}</span>
+              <span class="c-value" dir="ltr">&#64;{{ profile.githubHandle }}</span>
+              <app-icon class="out" name="arrow-up-right" [size]="18" />
+            </a>
+          </li>
+        </ul>
+
+      
+    </div>
+  </div>
+</section>

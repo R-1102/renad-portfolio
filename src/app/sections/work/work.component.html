@@ -1,0 +1,73 @@
+<section class="section" id="work" aria-labelledby="work-title">
+  <div class="container">
+    <header class="section-head">
+      <p class="kicker" reveal>{{ t().work.kicker }}</p>
+      <h2 class="display" id="work-title" tabindex="-1" reveal revealKind="fade">
+        <app-split [text]="t().work.title" /> <em><app-split [text]="t().work.titleEm" [delay]="160" /></em>
+      </h2>
+      <p class="lede" reveal [revealDelay]="120">{{ t().work.intro }}</p>
+    </header>
+
+    <div class="projects">
+      @for (p of t().work.projects; track p.slug; let i = $index, odd = $odd) {
+        <article class="project" [class.flip]="odd" [attr.data-slug]="p.slug" [attr.aria-labelledby]="'p-' + p.slug">
+          <div class="visual" [class.static]="isApp(p.slug)" reveal revealKind="scale" spotlight (click)="!isApp(p.slug) && ui.openCase($any(p.slug))" aria-hidden="true">
+            <app-project-visual [slug]="p.slug" />
+            @if (!isApp(p.slug)) {
+              <span class="open-hint"><app-icon name="arrow-up-right" [size]="18" /></span>
+            }
+          </div>
+
+          <div class="info" reveal [revealDelay]="120">
+            <p class="kind">
+              <span class="idx mono">{{ i + 1 }}/{{ t().work.projects.length }}</span>
+              {{ p.kind }}
+              @if (p.period) {
+                <span class="period">{{ p.period }}</span>
+              }
+            </p>
+            <h3 class="p-name" [id]="'p-' + p.slug">{{ p.name }}</h3>
+            <p class="tagline voice">{{ p.tagline }}</p>
+            <p class="summary">{{ p.summary }}</p>
+            <ul class="highlights">
+              @for (h of p.highlights; track h) {
+                <li class="chip">{{ h }}</li>
+              }
+            </ul>
+            @if (isApp(p.slug)) {
+              <div class="role">
+                <p class="role-title">{{ t().work.myRole }}</p>
+                <ul>
+                  @for (m of p.contributions.mine; track $index) {
+                    <li>{{ m }}</li>
+                  }
+                </ul>
+                @if (p.contributions.team) {
+                  <p class="role-note">{{ p.contributions.team }}</p>
+                }
+              </div>
+            }
+            <div class="actions">
+              @if (isApp(p.slug)) {
+                @if (meta[p.slug].appStore; as store) {
+                  <a class="btn btn-primary" [href]="store" target="_blank" rel="noopener noreferrer" spotlight>
+                    {{ t().work.appStore }} <app-icon name="arrow-up-right" [size]="16" />
+                  </a>
+                }
+              } @else {
+                <button class="btn btn-primary" type="button" spotlight (click)="ui.openCase($any(p.slug))" [attr.aria-label]="t().work.explore + ': ' + p.name">
+                  {{ t().work.explore }} <app-icon name="arrow" [size]="16" />
+                </button>
+              }
+              @if (meta[p.slug].github; as gh) {
+                <a class="btn btn-ghost" [href]="gh" target="_blank" rel="noopener noreferrer" spotlight>
+                  <app-icon name="github" [size]="16" /> {{ t().work.github }}
+                </a>
+              }
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

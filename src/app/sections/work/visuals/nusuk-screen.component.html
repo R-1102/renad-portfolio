@@ -1,0 +1,85 @@
+<div class="status" aria-hidden="true"><span dir="ltr">2:22</span><span class="sig"><i></i><i></i><i></i></span></div>
+
+@switch (screen()) {
+  @case ('home') {
+    <div class="body">
+      <div class="top">
+        <span class="avatar"></span>
+        <span class="wallet"><i></i>{{ t().nusuk.wallet }}</span>
+        <span class="icon-btn"></span>
+      </div>
+
+      <div class="visit">
+        <span class="v-ic"><i></i></span>
+        <span class="v-text">
+          <small>{{ t().nusuk.visit }}</small>
+          <b>{{ t().nusuk.visitTime }}</b>
+          <span class="ok"><i></i>{{ t().nusuk.confirmed }}</span>
+        </span>
+      </div>
+
+      <div class="dusk">
+        <svg class="arc" viewBox="0 0 200 100" aria-hidden="true">
+          <path d="M14 96 A86 86 0 0 1 186 96" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 3" />
+          <circle cx="40" cy="44" r="5" class="sun" />
+        </svg>
+        <span class="cube"></span>
+        <p class="hijri">{{ t().nusuk.hijri }}</p>
+        <p class="pr"><span>{{ t().nusuk.prayer }}</span> <b dir="ltr">{{ t().nusuk.prayerTime }}</b></p>
+        <div class="quick">
+          @for (s of t().nusuk.services; track $index) {
+            <span><i [class]="'q q' + $index"></i>{{ s }}</span>
+          }
+        </div>
+      </div>
+
+      <div class="quran">
+        <span class="line" style="width: 40%"></span>
+        <b>{{ t().nusuk.quran }}</b>
+      </div>
+    </div>
+  }
+
+  @case ('permit') {
+    <div class="body">
+      <p class="title">{{ t().nusuk.permit }}</p>
+      <div class="ticket">
+        <span class="t-head"><span class="v-ic sm"><i></i></span><b>{{ t().nusuk.visit }}</b></span>
+        <span class="qr">
+          @for (c of qr; track $index) {
+            <i [class.on]="c"></i>
+          }
+        </span>
+        <span class="t-time">{{ t().nusuk.visitTime }}</span>
+        <span class="ok center"><i></i>{{ t().nusuk.confirmed }}</span>
+      </div>
+      <div class="visit slim">
+        <span class="line" style="width: 55%"></span>
+        <span class="line thin" style="width: 35%"></span>
+      </div>
+    </div>
+  }
+
+  @case ('prayer') {
+    <div class="dusk full">
+      <svg class="arc big" viewBox="0 0 200 100" aria-hidden="true">
+        <path d="M14 96 A86 86 0 0 1 186 96" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 3" />
+        <circle cx="40" cy="44" r="5" class="sun" />
+      </svg>
+      <span class="cube"></span>
+      <p class="hijri">{{ t().nusuk.nextPrayer }}</p>
+      <p class="pr big"><span>{{ t().nusuk.prayer }}</span> <b dir="ltr">{{ t().nusuk.prayerTime }}</b></p>
+      <p class="hijri">{{ t().nusuk.hijri }}</p>
+      <div class="compass">
+        <span class="needle"></span>
+      </div>
+      <p class="aligned"><i></i>{{ t().nusuk.aligned }}</p>
+    </div>
+  }
+}
+
+<nav class="bottom" aria-hidden="true">
+  @for (i of [0, 1, 2, 3]; track i) {
+    <span [class.on]="i === (screen() === 'home' ? 0 : screen() === 'permit' ? 1 : 2)"><i></i></span>
+  }
+</nav>

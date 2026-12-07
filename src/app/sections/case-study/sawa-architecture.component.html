@@ -1,0 +1,63 @@
+<div class="arch">
+  <!-- Layers -->
+  <div class="layers" role="group" [attr.aria-label]="t().sawa.archTitle">
+    <span class="packet" aria-hidden="true" [class.show]="step() >= 0" [class.up]="direction() === 'up'" [style.--row]="layerIndex()"></span>
+    @for (l of t().sawa.layers; track l.id; let i = $index) {
+      <button
+        type="button"
+        class="layer"
+        [attr.data-layer]="l.id"
+        [class.on]="focusLayer() === l.id"
+        [class.tracing]="traceLayer() === l.id"
+        [attr.aria-pressed]="focusLayer() === l.id"
+        (click)="select(l.id)"
+      >
+        <span class="l-name">{{ l.name }}</span>
+        <span class="items">
+          @for (it of l.items; track it) {
+            <code>{{ it }}</code>
+          }
+        </span>
+      </button>
+    }
+  </div>
+
+  <!-- Detail + live demo -->
+  <div class="side">
+    <div class="detail" aria-live="polite">
+      @if (step() >= 0) {
+        <p class="d-tag mono"><span class="live-dot"></span>{{ step() + 1 }} / {{ t().sawa.trace.length }} · {{ layer().name }}</p>
+        <pre dir="ltr"><code>{{ t().sawa.trace[step()].code }}</code></pre>
+        <p class="d-body">{{ t().sawa.trace[step()].caption }}</p>
+      } @else {
+        <p class="d-tag">{{ layer().name }}</p>
+        <p class="d-body">{{ layer().body }}</p>
+      }
+    </div>
+
+    <div class="demo">
+      <span class="pill" [class.hot]="step() >= 4 || delivered()"><i></i>{{ t().sawa.chatDemo.live }}</span>
+      <div class="member">
+        <app-phone class="ph">
+          <app-sawa-screen screen="chat" [lang]="i18n.lang()" [strings]="t().sawa.strings" [live]="messages()" self="a" />
+        </app-phone>
+        <span class="who">{{ t().sawa.chatDemo.memberA }}</span>
+      </div>
+      <div class="wire" [class.hot]="step() >= 4 || delivered()"></div>
+      <div class="member">
+        <app-phone class="ph" [dark]="true">
+          <app-sawa-screen screen="chat" [lang]="i18n.lang()" [dark]="true" [strings]="t().sawa.strings" [live]="messages()" self="b" />
+        </app-phone>
+        <span class="who">{{ t().sawa.chatDemo.memberB }}</span>
+        @if (typing()) {
+          <span class="typing" aria-hidden="true"><i></i><i></i><i></i></span>
+        }
+      </div>
+    </div>
+
+    <button class="btn btn-primary play" type="button" (click)="play()" [disabled]="step() >= 0">
+      <app-icon [name]="played() ? 'replay' : 'play'" [size]="16" [filled]="!played()" />
+      {{ played() ? t().sawa.traceReplay : t().sawa.tracePlay }}
+    </button>
+  </div>
+</div>

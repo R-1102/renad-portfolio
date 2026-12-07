@@ -1,0 +1,57 @@
+<a class="skip" href="#main">{{ t().a11y.skip }}</a>
+
+<div class="bar">
+  <a class="brand" href="#top" (click)="go($event, 'top')" [attr.aria-label]="t().hero.firstName + ' ' + t().hero.lastName + ', ' + t().nav.home">
+    <span class="mark" aria-hidden="true">
+      <svg viewBox="0 0 32 32" width="30" height="30">
+        <rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="currentColor" stroke-opacity=".22" />
+        <path d="M10 23V9h6.2a4.3 4.3 0 0 1 0 8.6H10m6.1 0L22 23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+        <circle cx="22" cy="9.5" r="1.8" fill="var(--accent)" />
+      </svg>
+    </span>
+    <span class="brand-name">{{ t().hero.firstName }} <span class="subtle">{{ t().hero.lastName }}</span></span>
+  </a>
+
+  <nav class="nav" [attr.aria-label]="'Primary'">
+    <ul>
+      @for (l of links(); track l.id) {
+        <li>
+          <a [href]="'#' + l.id" (click)="go($event, l.id)" [class.active]="active() === l.id" [attr.aria-current]="active() === l.id ? 'true' : null">{{ l.label }}</a>
+        </li>
+      }
+    </ul>
+  </nav>
+
+  <div class="tools">
+    <button class="kbd-btn" type="button" (click)="ui.paletteOpen.set(true)" [attr.aria-label]="t().a11y.openPalette" aria-keyshortcuts="Control+K Meta+K">
+      <app-icon name="search" [size]="15" />
+      <kbd>{{ isMac ? '⌘' : 'Ctrl' }} K</kbd>
+    </button>
+    <button class="icon-btn lang" type="button" (click)="i18n.toggle()" [attr.aria-label]="t().a11y.switchLang" [attr.lang]="i18n.lang() === 'en' ? 'ar' : 'en'">
+      {{ t().nav.langLabel }}
+    </button>
+    <button class="icon-btn" type="button" (click)="toggleTheme($event)" [attr.aria-label]="t().a11y.toggleTheme" [attr.aria-pressed]="theme.theme() === 'dark'">
+      <span class="theme-icon" [class.dark]="theme.theme() === 'dark'">
+        <app-icon name="sun" [size]="18" />
+        <app-icon name="moon" [size]="17" />
+      </span>
+    </button>
+    <button class="icon-btn menu-btn" type="button" (click)="toggleMenu()" [attr.aria-expanded]="menuOpen()" aria-controls="mobile-menu" [attr.aria-label]="menuOpen() ? t().a11y.closeMenu : t().a11y.openMenu">
+      <span class="burger" aria-hidden="true"><i></i><i></i></span>
+    </button>
+  </div>
+  <span class="progress" aria-hidden="true" [style.transform]="'scaleX(' + progress() + ')'"></span>
+</div>
+
+<div class="sheet" id="mobile-menu" [class.open]="menuOpen()" [attr.aria-hidden]="!menuOpen()" [attr.inert]="menuOpen() ? null : ''">
+  <ul>
+    @for (l of links(); track l.id; let i = $index) {
+      <li [style.--i]="i">
+        <a [href]="'#' + l.id" (click)="go($event, l.id)"><span class="mono subtle">0{{ i + 1 }}</span>{{ l.label }}</a>
+      </li>
+    }
+  </ul>
+  <div class="sheet-foot">
+    <button class="btn btn-ghost" type="button" (click)="toggleMenu(); ui.paletteOpen.set(true)"><app-icon name="command" [size]="16" /> {{ t().palette.groups.actions }}</button>
+  </div>
+</div>

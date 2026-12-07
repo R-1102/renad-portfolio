@@ -1,0 +1,306 @@
+:host {
+  display: block;
+}
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  padding-top: calc(var(--header-h) + clamp(16px, 4vh, 48px));
+  padding-bottom: 28px;
+  isolation: isolate;
+  overflow: clip;
+}
+
+/* ---------- Atmosphere ---------- */
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  mask-image: linear-gradient(#000 70%, transparent);
+  -webkit-mask-image: linear-gradient(#000 70%, transparent);
+}
+.grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  background-position: -1px -1px;
+  mask-image: radial-gradient(ellipse 70% 60% at 62% 42%, #000 10%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 62% 42%, #000 10%, transparent 75%);
+  opacity: 0.7;
+}
+.light {
+  position: absolute;
+  inset: -20%;
+  background:
+    radial-gradient(38% 38% at var(--px, 64%) var(--py, 42%), var(--glow), transparent 70%),
+    radial-gradient(30% 30% at 12% 90%, color-mix(in srgb, var(--accent) 6%, transparent), transparent 70%);
+  transition: background 0.2s linear;
+}
+
+/* ---------- Layout ---------- */
+.inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 64px);
+}
+.copy {
+  display: grid;
+  gap: clamp(20px, 2.6vh, 28px);
+  justify-items: start;
+}
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+.pulse-dot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  &::after {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 1px solid var(--accent);
+    animation: ring 2.6s var(--ease) infinite;
+  }
+}
+@keyframes ring {
+  from {
+    transform: scale(0.6);
+    opacity: 1;
+  }
+  to {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+.name {
+  display: grid;
+  font-size: clamp(64px, 10.4vw, 176px);
+  line-height: 0.86;
+  letter-spacing: -0.055em;
+  font-weight: 560;
+  margin-inline-start: -0.04em;
+  outline: none;
+  .last {
+    font-weight: 400;
+    letter-spacing: -0.035em;
+    padding-inline-start: 0.42em;
+    color: var(--ink);
+  }
+}
+:root[lang='ar'] .name {
+  line-height: 1.12;
+  letter-spacing: 0;
+  font-weight: 700;
+  font-size: clamp(56px, 9vw, 150px);
+  .last {
+    font-weight: 300;
+    letter-spacing: 0;
+  }
+}
+
+.headline {
+  display: grid;
+  font-size: clamp(22px, 2.1vw, 30px);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  font-weight: 500;
+}
+:root[lang='ar'] .headline {
+  letter-spacing: 0;
+  line-height: 1.6;
+}
+.intro {
+  max-width: 48ch;
+  font-size: clamp(16px, 1.25vw, 18px);
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+  margin-top: 6px;
+}
+.text-link {
+  margin-inline-start: 10px;
+  font-size: 15px;
+  font-weight: 550;
+  padding-block: 4px;
+}
+
+.hero-visual {
+  justify-self: center;
+}
+
+/* ---------- Facts strip: the five-second summary ---------- */
+.facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: clamp(28px, 5vh, 56px);
+  border-top: 1px solid var(--line);
+}
+.fact {
+  padding: 18px 20px 0 0;
+  border-inline-end: 1px solid var(--line);
+  padding-inline: 0 20px;
+  & + .fact {
+    padding-inline-start: 20px;
+  }
+  &:last-child {
+    border: 0;
+  }
+  dt {
+    font-size: 12.5px;
+    color: var(--ink-3);
+    margin-bottom: 4px;
+  }
+  dd {
+    font-size: 15px;
+    font-weight: 550;
+    line-height: 1.4;
+  }
+  .note {
+    display: block;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--ink-3);
+  }
+  .clock {
+    font-size: 15px;
+    font-weight: 500;
+  }
+}
+.fact:last-child .note {
+  display: inline;
+  margin-inline-start: 8px;
+}
+
+/* ---------- Scroll cue ---------- */
+.scroll-cue {
+  position: absolute;
+  inset-inline-end: var(--gutter);
+  top: 50%;
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  color: var(--ink-3);
+  font-size: 12px;
+  writing-mode: vertical-rl;
+  transform: translateY(-50%);
+  transition: color 0.2s;
+  &:hover {
+    color: var(--ink);
+  }
+}
+.cue-label {
+  letter-spacing: 0.08em;
+}
+:root[lang='ar'] .cue-label {
+  letter-spacing: 0;
+}
+.track {
+  position: relative;
+  width: 1px;
+  height: 64px;
+  background: var(--line-strong);
+  overflow: hidden;
+  i {
+    position: absolute;
+    left: -1px;
+    width: 3px;
+    height: 18px;
+    border-radius: 2px;
+    background: var(--accent);
+    animation: drip 2.2s var(--ease-in-out) infinite;
+  }
+}
+@keyframes drip {
+  from {
+    transform: translateY(-20px);
+  }
+  to {
+    transform: translateY(70px);
+  }
+}
+
+/* ---------- Entrance ---------- */
+:root.motion .fade {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 1s var(--ease) var(--d, 0ms),
+    transform 1.1s var(--ease) var(--d, 0ms);
+}
+:root.motion .ready .fade {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1240px) {
+  .scroll-cue {
+    display: none;
+  }
+}
+@media (max-width: 980px) {
+  .hero {
+    min-height: auto;
+  }
+  .inner {
+    grid-template-columns: 1fr;
+  }
+  .copy {
+    order: 0;
+  }
+  .hero-visual {
+    order: 1;
+    margin-top: 8px;
+  }
+  .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .fact:nth-child(2) {
+    border-inline-end: 0;
+  }
+  .fact:nth-child(3) {
+    padding-inline-start: 0;
+  }
+  .fact:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
+    margin-top: 18px;
+  }
+}
+@media (max-width: 560px) {
+  .facts {
+    grid-template-columns: 1fr;
+  }
+  .fact,
+  .fact + .fact {
+    padding-inline: 0;
+    border-inline-end: 0;
+  }
+  .fact + .fact {
+    border-top: 1px solid var(--line);
+    margin-top: 16px;
+  }
+  .text-link {
+    margin-inline-start: 4px;
+  }
+}

@@ -1,0 +1,91 @@
+<section class="section" id="skills" aria-labelledby="skills-title">
+  <div class="container">
+    <header class="section-head">
+      <p class="kicker" reveal>{{ t().skills.kicker }}</p>
+      <h2 class="display" id="skills-title" tabindex="-1" reveal revealKind="fade">
+        <app-split [text]="t().skills.title" /> <em><app-split [text]="t().skills.titleEm" [delay]="140" /></em>
+      </h2>
+      <p class="lede" reveal [revealDelay]="100">{{ t().skills.intro }}</p>
+    </header>
+
+    <ul class="legend" reveal>
+      @for (tier of tiers; track tier) {
+        <li>
+          <span class="shape" [attr.data-tier]="tier" aria-hidden="true"></span>
+          <span class="t-name">{{ t().skills.tiers[tier].name }}</span>
+          <span class="t-count mono">{{ counts()[tier] }}</span>
+          <span class="t-body">{{ t().skills.tiers[tier].body }}</span>
+        </li>
+      }
+    </ul>
+
+    <div class="map" #map [class.active]="anyActive()" (mouseleave)="leave()" reveal [revealDelay]="80">
+      <svg class="wires" aria-hidden="true" [attr.viewBox]="'0 0 ' + box().w + ' ' + box().h" [attr.width]="box().w" [attr.height]="box().h">
+        @for (d of paths(); track $index) {
+          <path [attr.d]="d" pathLength="1" />
+        }
+      </svg>
+
+      <div class="cats">
+        @for (c of categories(); track $index) {
+          <div class="cat">
+            <h3>{{ c.name }}</h3>
+            <ul>
+              @for (s of c.items; track s.id) {
+                <li>
+                  <button
+                    type="button"
+                    class="skill"
+                    [attr.data-skill]="s.id"
+                    [attr.data-tier]="s.tier"
+                    [class.lit]="litSkills().has(s.id)"
+                    [attr.aria-describedby]="'skills-status'"
+                    (mouseenter)="enterSkill(s.id)"
+                    (focus)="enterSkill(s.id)"
+                    (blur)="leave()"
+                    (click)="tapSkill(s.id)"
+                  >
+                    <span class="shape" [attr.data-tier]="s.tier" aria-hidden="true"></span>
+                    <span>{{ s.id }}</span>
+                    <span class="visually-hidden">({{ t().skills.tiers[s.tier].name }})</span>
+                  </button>
+                </li>
+              }
+            </ul>
+          </div>
+        }
+      </div>
+
+      <aside class="evidence">
+        <p class="e-title">{{ t().skills.evidenceTitle }}</p>
+        <ul>
+          @for (e of evidenceIds; track e) {
+            <li>
+              <button
+                type="button"
+                class="ev"
+                [attr.data-evidence]="e"
+                [class.lit]="litEvidence().has(e)"
+                (mouseenter)="enterEvidence(e)"
+                (focus)="enterEvidence(e)"
+                (blur)="leave()"
+                (click)="tapEvidence(e)"
+              >
+                <span class="port" aria-hidden="true"></span>
+                {{ t().skills.evidence[e] }}
+              </button>
+            </li>
+          }
+        </ul>
+      </aside>
+    </div>
+
+    <p class="status" id="skills-status" aria-live="polite">
+      @if (status()) {
+        {{ status() }}
+      } @else {
+        <span class="hint-fine">{{ t().skills.hint }}</span><span class="hint-touch">{{ t().skills.hintTouch }}</span>
+      }
+    </p>
+  </div>
+</section>

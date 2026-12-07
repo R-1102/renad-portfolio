@@ -1,0 +1,63 @@
+@if (ui.paletteOpen()) {
+  <div class="scrim" (click)="ui.paletteOpen.set(false)" aria-hidden="true"></div>
+  <div class="palette" role="dialog" aria-modal="true" [attr.aria-label]="t().a11y.openPalette">
+    <div class="search">
+      <app-icon name="search" [size]="18" />
+      <input
+        #input
+        type="text"
+        role="combobox"
+        aria-expanded="true"
+        aria-controls="palette-list"
+        aria-autocomplete="list"
+        [attr.aria-activedescendant]="activeId() ? 'pc-' + activeId() : null"
+        [placeholder]="t().palette.placeholder"
+        [value]="query()"
+        (input)="onInput($any($event.target).value)"
+        (keydown)="onKey($event)"
+        autocomplete="off"
+        spellcheck="false"
+      />
+      <kbd>Esc</kbd>
+    </div>
+    <div class="list" id="palette-list" role="listbox" #list [attr.aria-label]="t().palette.placeholder">
+      @for (g of grouped(); track g.group) {
+        <div class="group" role="group" [attr.aria-label]="g.group">
+          <p class="g-label" aria-hidden="true">{{ g.group }}</p>
+          @for (item of g.items; track item.cmd.id) {
+            <div
+              class="item"
+              role="option"
+              [id]="'pc-' + item.cmd.id"
+              [attr.data-i]="item.index"
+              [attr.aria-selected]="cursor() === item.index"
+              [class.on]="cursor() === item.index"
+              (mousemove)="cursor() !== item.index && cursor.set(item.index)"
+              (click)="run(item.cmd)"
+            >
+              <span class="ic"><app-icon [name]="item.cmd.icon" [size]="16" /></span>
+              <span class="lbl">{{ item.cmd.label }}</span>
+              @if (item.cmd.hint) {
+                <span class="hint">{{ item.cmd.hint }}</span>
+              }
+              <span class="enter" aria-hidden="true">↵</span>
+            </div>
+          }
+        </div>
+      } @empty {
+        <p class="empty">{{ t().palette.empty }}</p>
+      }
+    </div>
+    <div class="foot" aria-hidden="true">
+      <span><kbd>↑</kbd><kbd>↓</kbd> {{ t().palette.hints.navigate }}</span>
+      <span><kbd>↵</kbd> {{ t().palette.hints.select }}</span>
+      <span><kbd>Esc</kbd> {{ t().palette.hints.close }}</span>
+      <span class="brand"><kbd>{{ isMac ? '⌘' : 'Ctrl' }}</kbd><kbd>K</kbd></span>
+    </div>
+  </div>
+}
+@if (ui.toast(); as toast) {
+  <div class="toast" role="status">
+    <app-icon name="check" [size]="16" /> {{ toast.text }}
+  </div>
+}

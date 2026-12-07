@@ -1,0 +1,73 @@
+<div class="scene" (pointerleave)="exploded.set(false); setActive(null)" (pointerenter)="exploded.set(true)" (click)="exploded.set(!exploded())" aria-hidden="true">
+  <div class="stack">
+    <div class="shadow"></div>
+    @for (p of plates(); track p.index) {
+      <div class="plate" [style.--z]="p.z" [class.on]="active() === p.index" [class.dim]="active() !== null && active() !== p.index" (pointerenter)="setActive(p.index)">
+        <div class="face">
+          @switch (p.index) {
+            @case (0) {
+              <!-- Interface: a screen of cards -->
+              <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+                <rect x="10" y="10" width="80" height="9" rx="2.5" class="fill-soft" />
+                <rect x="10" y="25" width="38" height="30" rx="3" class="fill-accent" />
+                <rect x="52" y="25" width="38" height="13" rx="3" class="stroke" />
+                <rect x="52" y="42" width="38" height="13" rx="3" class="stroke" />
+                <rect x="10" y="61" width="80" height="12" rx="3" class="stroke" />
+                <rect x="10" y="77" width="80" height="12" rx="3" class="stroke" />
+                <circle cx="16" cy="83" r="2.4" class="fill-accent pulse" />
+              </svg>
+            }
+            @case (1) {
+              <!-- Domain: use cases as a graph -->
+              <svg viewBox="0 0 100 100">
+                <path d="M24 30L50 50L78 28M50 50L30 76M50 50L74 74" class="edge" />
+                <circle cx="24" cy="30" r="6" class="stroke node" />
+                <circle cx="78" cy="28" r="6" class="stroke node" />
+                <circle cx="30" cy="76" r="6" class="stroke node" />
+                <circle cx="74" cy="74" r="6" class="stroke node" />
+                <circle cx="50" cy="50" r="9" class="fill-accent" />
+              </svg>
+            }
+            @case (2) {
+              <!-- Data: repositories as rows -->
+              <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+                @for (r of rows; track r.y) {
+                  <rect x="10" [attr.y]="r.y" width="80" height="8" rx="2" [attr.class]="r.accent ? 'fill-accent' : 'stroke'" />
+                  <rect x="14" [attr.y]="r.y + 2.6" [attr.width]="r.w" height="2.8" rx="1.4" class="fill-soft" />
+                }
+              </svg>
+            }
+            @default {
+              <!-- Platform: infrastructure blocks -->
+              <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+                @for (c of cells; track $index) {
+                  <rect [attr.x]="c.x" [attr.y]="c.y" width="22" height="22" rx="3" [attr.class]="c.accent ? 'fill-accent pulse' : 'stroke'" />
+                }
+              </svg>
+            }
+          }
+          <span class="label"><b>{{ p.name }}</b><i>{{ p.detail }}</i></span>
+        </div>
+      </div>
+    }
+    @for (b of beams; track $index) {
+      <span class="beam" [style.left.%]="b.x" [style.top.%]="b.y"></span>
+      <span class="packet" [style.left.%]="b.x" [style.top.%]="b.y" [style.animation-delay.s]="b.d"></span>
+    }
+  </div>
+</div>
+
+<ul class="legend">
+  @for (l of layers(); track $index) {
+    <li>
+      <button type="button" [class.on]="active() === $index" (mouseenter)="setActive($index); exploded.set(true)" (mouseleave)="setActive(null); exploded.set(false)" (focus)="setActive($index); exploded.set(true)" (blur)="setActive(null); exploded.set(false)">
+        <span class="dot"></span>
+        <span class="name">{{ l.name }}</span>
+        <span class="detail">{{ l.detail }}</span>
+      </button>
+    </li>
+  }
+</ul>
+@if (caption()) {
+  <p class="caption">{{ caption() }}</p>
+}

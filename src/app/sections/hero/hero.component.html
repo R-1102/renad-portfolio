@@ -1,0 +1,65 @@
+<section class="hero" id="top" [class.ready]="ready()" [class.is-in]="ready()" aria-labelledby="top-title">
+  <div class="backdrop" aria-hidden="true">
+    <div class="grid"></div>
+    <div class="light"></div>
+  </div>
+
+  <div class="container inner">
+    <div class="copy">
+      <p class="status fade" style="--d: 0ms">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        {{ t().hero.status }}
+      </p>
+
+      <h1 class="name" id="top-title" tabindex="-1">
+        <span class="first"><app-split [text]="t().hero.firstName" [delay]="80" /></span>
+        <span class="last voice"><app-split [text]="t().hero.lastName" [delay]="200" /></span>
+      </h1>
+
+      <p class="headline fade" style="--d: 420ms">
+        <span>{{ t().hero.headline[0] }}</span>
+        <span class="subtle">{{ t().hero.headline[1] }}</span>
+      </p>
+
+      <p class="intro fade" style="--d: 540ms">{{ t().hero.intro }}</p>
+
+      <div class="ctas fade" style="--d: 660ms">
+        <a class="btn btn-primary" href="#work" spotlight (click)="$event.preventDefault(); ui.scrollTo('work')">
+          {{ t().hero.ctaWork }} <app-icon name="arrow" [size]="16" />
+        </a>
+        <a class="text-link link-underline" href="#contact" (click)="$event.preventDefault(); ui.scrollTo('contact')">{{ t().hero.ctaContact }}</a>
+      </div>
+    </div>
+
+    <div class="hero-visual fade" style="--d: 200ms">
+      <app-system-stack [layers]="t().hero.layers" [caption]="t().hero.stackCaption" [ready]="ready()" [settled]="settled()" />
+    </div>
+  </div>
+
+  <div class="container">
+    <dl class="facts">
+      @for (f of t().hero.facts; track $index) {
+        <div class="fact fade" [style.--d.ms]="760 + $index * 80">
+          <dt>{{ f.label }}</dt>
+          <dd>
+            {{ f.value }}
+            @if (f.note) {
+              <span class="note">{{ f.note }}</span>
+            }
+          </dd>
+        </div>
+      }
+      <div class="fact fade" style="--d: 1000ms">
+        <dt>{{ t().hero.localTime }}</dt>
+        <dd>
+          <span class="mono clock" dir="ltr">{{ time() }}</span> <span class="note">{{ t().contact.location }} · GMT+3</span>
+        </dd>
+      </div>
+    </dl>
+  </div>
+
+  <a class="scroll-cue" href="#about" (click)="$event.preventDefault(); ui.scrollTo('about')" [attr.aria-label]="t().hero.scroll">
+    <span class="track" aria-hidden="true"><i></i></span>
+    <span class="cue-label">{{ t().hero.scroll }}</span>
+  </a>
+</section>

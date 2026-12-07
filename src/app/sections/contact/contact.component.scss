@@ -1,0 +1,133 @@
+:host {
+  display: block;
+}
+.contact {
+  overflow: clip;
+  border-top: 1px solid var(--line);
+}
+.glow {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: min(1100px, 120vw);
+  aspect-ratio: 2 / 1;
+  translate: -50% -55%;
+  background: radial-gradient(closest-side, var(--glow), transparent);
+  pointer-events: none;
+}
+.headline {
+  margin: 20px 0 clamp(48px, 7vw, 96px);
+  font-size: clamp(52px, 9.4vw, 152px);
+  line-height: 0.92;
+  letter-spacing: -0.055em;
+  font-weight: 560;
+  text-wrap: balance;
+  outline: none;
+  em {
+    display: block;
+    font-weight: 400;
+    letter-spacing: -0.035em;
+  }
+}
+:root[lang='ar'] .headline {
+  letter-spacing: 0;
+  line-height: 1.25;
+  font-weight: 700;
+  em {
+    font-weight: 300;
+    letter-spacing: 0;
+  }
+}
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(40px, 6vw, 96px);
+  align-items: start;
+}
+.channels {
+  border-top: 1px solid var(--line-strong);
+  li {
+    position: relative;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid var(--line-strong);
+  }
+}
+.channel {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 28px minmax(110px, max-content) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 20px 4px;
+  transition:
+    padding 0.5s var(--ease),
+    color 0.3s;
+  .c-label {
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .c-value {
+    text-align: start;
+    color: var(--ink-2);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .out {
+    color: var(--ink-3);
+    transition:
+      transform 0.5s var(--ease),
+      color 0.3s;
+  }
+  &:hover {
+    padding-inline-start: 14px;
+    color: var(--accent);
+    .out {
+      color: var(--accent);
+      transform: translate(2px, -2px);
+    }
+  }
+}
+.copy {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  color: var(--ink-3);
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+  &:hover {
+    background: var(--surface);
+    color: var(--ink);
+  }
+}
+
+.lede {
+  max-width: 34ch;
+}
+
+@media (max-width: 960px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 520px) {
+  .channel {
+    grid-template-columns: 24px minmax(0, 1fr) auto;
+    .c-value {
+      grid-column: 2;
+      grid-row: 2;
+      font-size: 14px;
+    }
+    .out {
+      grid-row: 1 / span 2;
+      grid-column: 3;
+    }
+  }
+}
+:root[dir='rtl'] .channel .c-value {
+  text-align: right;
+}

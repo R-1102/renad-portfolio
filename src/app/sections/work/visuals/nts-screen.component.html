@@ -1,0 +1,116 @@
+<div class="status" aria-hidden="true"><span dir="ltr">9:41</span><span class="sig"><i></i><i></i><i></i></span></div>
+
+@switch (screen()) {
+  @case ('onboarding') {
+    <div class="onb">
+      <span class="skip">{{ s.skip }}</span>
+      <span class="mark lg"><i></i></span>
+      <div class="art" aria-hidden="true">
+        <span class="folder f1"></span><span class="folder f2"></span><span class="folder f3"></span>
+        <span class="drop"></span>
+      </div>
+      <p class="o-title">{{ s.onbTitle }}</p>
+      <p class="o-body">{{ s.onbBody }}</p>
+      <div class="dots"><i class="on"></i><i></i></div>
+      <span class="btn">{{ s.next }}</span>
+    </div>
+  }
+
+  @case ('login') {
+    <div class="login">
+      <span class="mark lg"><i></i></span>
+      <p class="l-title">{{ s.login }}</p>
+      <label>{{ s.email }}</label>
+      <span class="field"><i class="ic-mail"></i><span class="ph">{{ s.email }}</span></span>
+      <label>{{ s.password }}</label>
+      <span class="field focus"><i class="ic-lock"></i><span class="dots-pw">••••••••</span><i class="ic-eye"></i></span>
+      <span class="remember"><i></i>{{ s.remember }}</span>
+      <span class="btn">{{ s.login }}</span>
+    </div>
+  }
+
+  @case ('home') {
+    <div class="body">
+      <div class="top">
+        <span class="avatar"></span>
+        <span class="hello"><small>{{ s.hello }}</small><span class="line" style="width: 5.5em"></span></span>
+        <span class="bell"><i></i></span>
+      </div>
+      <div class="bill">
+        <span class="b-top"><b>{{ s.bill }}</b><span class="chip">{{ s.due }}</span></span>
+        <span class="amount"><span class="line light" style="width: 40%"></span></span>
+        <span class="line light thin" style="width: 55%"></span>
+        <span class="wave"></span>
+      </div>
+      <div class="usage">
+        <span class="u-title">{{ s.usage }}</span>
+        <span class="chart">
+          @for (b of bars; track $index) {
+            <i [style.height.%]="b" [class.on]="$index === 5"></i>
+          }
+        </span>
+      </div>
+      <div class="quick">
+        <span><i class="q1"></i>{{ s.newRequest }}</span>
+        <span><i class="q2"></i>{{ s.myBills }}</span>
+        <span><i class="q3"></i>{{ s.requests }}</span>
+      </div>
+    </div>
+  }
+
+  @case ('requests') {
+    <div class="body">
+      <p class="title">{{ s.requests }}</p>
+      <div class="feed">
+        <div class="scroller">
+          @for (r of reqs; track $index) {
+            @if ($index === 3) {
+              <div class="pager"><span class="spin"></span>{{ s.loading }}</div>
+            }
+            <div class="req">
+              <span class="r-ic"></span>
+              <span class="lines"><span class="line" [style.width.%]="r.w"></span><span class="line thin" style="width: 40%"></span></span>
+              <span class="st" [attr.data-st]="r.st">{{ s.status[r.st] }}</span>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  }
+
+  @case ('details') {
+    <div class="body">
+      <p class="title">{{ s.details }}</p>
+      <div class="card">
+        <span class="line" style="width: 70%"></span>
+        <span class="line thin" style="width: 45%"></span>
+        <span class="st" data-st="progress">{{ s.status.progress }}</span>
+      </div>
+      <ol class="timeline">
+        @for (step of s.timeline; track $index) {
+          <li [class.done]="$index < 2" [class.now]="$index === 2"><i></i>{{ step }}</li>
+        }
+      </ol>
+    </div>
+  }
+
+  @case ('notifications') {
+    <div class="body">
+      <p class="title">{{ s.notifications }} <span class="badge">2</span></p>
+      @for (n of notes; track $index) {
+        <div class="note" [class.unread]="n.unread">
+          <span class="n-dot"></span>
+          <span class="lines"><span class="line" [style.width.%]="n.w"></span><span class="line thin" style="width: 35%"></span></span>
+        </div>
+      }
+    </div>
+  }
+}
+
+@if (screen() !== 'onboarding' && screen() !== 'login') {
+  <nav class="bottom" aria-hidden="true">
+    @for (t of s.tabs; track $index) {
+      <span [class.on]="$index === tabFor(screen())"><i [class]="'t t' + $index"></i>{{ t }}</span>
+    }
+  </nav>
+}

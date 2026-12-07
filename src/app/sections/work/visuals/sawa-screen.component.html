@@ -1,0 +1,111 @@
+<div class="status" aria-hidden="true"><span dir="ltr">9:41</span><span class="sig"><i></i><i></i><i></i></span></div>
+
+@if (screen() === 'onboarding') {
+  <div class="onboard">
+    <img class="logo-xl" src="projects/sawa/logo.png" alt="" width="120" height="110" />
+    <p class="wordmark">{{ s().appName }}</p>
+    <p class="ob-text">{{ s().onboarding }}</p>
+    <div class="dots"><i class="on"></i><i></i><i></i></div>
+    <span class="cta">{{ s().join }}</span>
+  </div>
+} @else {
+  <div class="top">
+    <img class="logo-sm" src="projects/sawa/logo.png" alt="" width="24" height="22" />
+    <span class="t-title">{{ title() }}</span>
+    <span class="bell"></span>
+  </div>
+
+  <div class="body">
+    @switch (screen()) {
+      @case ('explore') {
+        <div class="search"><span class="mag"></span>{{ s().search }}</div>
+        <div class="chips"><i class="on"></i><i></i><i></i><i></i></div>
+        <div class="grid">
+          @for (c of communities; track $index) {
+            <div class="card">
+              <span class="img" [style.background]="c.c"></span>
+              <span class="line" [style.width.%]="c.w"></span>
+              <span class="line thin" [style.width.%]="c.w - 20"></span>
+              <span class="join">{{ s().join }}</span>
+            </div>
+          }
+        </div>
+      }
+      @case ('communities') {
+        <div class="tabs"><span class="on">{{ s().myCommunities }}</span><span>{{ s().explore }}</span></div>
+        @for (c of communities; track $index) {
+          <div class="row">
+            <span class="avatar" [style.background]="c.c"></span>
+            <span class="lines"><span class="line" [style.width.%]="c.w"></span><span class="line thin" [style.width.%]="c.w - 18"></span></span>
+            <span class="count">{{ 12 + $index * 7 }}</span>
+          </div>
+        }
+        <div class="section-t">{{ s().upcoming }}</div>
+        <div class="event mini">
+          <span class="date"><b dir="ltr">12</b></span>
+          <span class="lines"><span class="line" style="width: 70%"></span><span class="line thin" style="width: 45%"></span></span>
+        </div>
+      }
+      @case ('feed') {
+        <div class="tabs"><span class="on">{{ s().posts }}</span><span>{{ s().events }}</span></div>
+        @for (p of [0, 1]; track p) {
+          <div class="post">
+            <div class="who"><span class="avatar sm" [style.background]="p ? 'var(--ss)' : 'var(--sg)'"></span><span class="line" style="width: 40%"></span></div>
+            <span class="line" style="width: 92%"></span>
+            <span class="line thin" style="width: 70%"></span>
+            <span class="photo" [class.alt]="p"></span>
+            <div class="react"><span class="heart"></span><span class="line thin" style="width: 18%"></span></div>
+          </div>
+        }
+      }
+      @case ('chat') {
+        <div class="chat-head">
+          <span class="avatar sm" style="background: var(--sg)"></span>
+          <span class="lines"><span class="line" style="width: 56%"></span><span class="meta">{{ s().members }} · 24</span></span>
+        </div>
+        <div class="bubbles">
+          @if (live(); as msgs) {
+            @for (m of msgs; track $index) {
+              <span class="bubble" [class.me]="m.from === self()">{{ m.text }}</span>
+            }
+          } @else {
+            <span class="bubble"><span class="line" style="width: 80px"></span></span>
+            <span class="bubble me"><span class="line light" style="width: 64px"></span></span>
+            <span class="bubble img"></span>
+            <span class="bubble"><span class="line" style="width: 96px"></span></span>
+          }
+        </div>
+        <div class="composer"><span class="ph">{{ s().typeMessage }}</span><span class="send"></span></div>
+      }
+      @case ('event') {
+        @for (e of [0, 1, 2]; track e) {
+          <div class="event">
+            <span class="date" [style.background]="e === 0 ? 'var(--sp)' : e === 1 ? 'var(--ss)' : 'var(--sg)'"><b dir="ltr">{{ 12 + e * 5 }}</b></span>
+            <span class="lines"><span class="line" style="width: 78%"></span><span class="line thin" style="width: 50%"></span><span class="pin"></span></span>
+            <span class="join small">{{ s().join }}</span>
+          </div>
+        }
+      }
+      @case ('badges') {
+        <div class="profile">
+          <span class="avatar xl"></span>
+          <span class="line" style="width: 44%; margin-inline: auto"></span>
+          <span class="line thin" style="width: 30%; margin-inline: auto"></span>
+        </div>
+        <div class="section-t">{{ s().badges }}</div>
+        <div class="badges">
+          <span class="badge" style="--b: var(--sg)"><i></i>{{ s().explorer }}</span>
+          <span class="badge" style="--b: var(--ss)"><i></i>{{ s().risingStar }}</span>
+          <span class="badge locked" style="--b: var(--sp)"><i></i>{{ s().legend }}</span>
+        </div>
+        <div class="streak"><span class="flame"></span><span class="bar"><i></i></span></div>
+      }
+    }
+  </div>
+
+  <nav class="bottom" aria-hidden="true">
+    @for (tab of tabs; track tab) {
+      <span [class.on]="activeTab() === tab"><i [class]="'ic ' + tab"></i></span>
+    }
+  </nav>
+}

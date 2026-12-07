@@ -1,0 +1,99 @@
+@switch (slug()) {
+  @case ('nusuk') {
+    <div class="stage nusuk">
+      <span class="sawa-tag nusuk-tag">
+        @if (logo(); as l) {
+          <img [src]="l" alt="" width="20" height="20" />
+        } @else {
+          <span class="nsk-mark"></span>
+        }
+        {{ name() }}
+      </span>
+      <div class="phones">
+        <app-phone class="fp fp-0">
+          <app-nusuk-screen screen="permit" [t]="t()" [rtl]="i18n.isRtl()" />
+        </app-phone>
+        <app-phone class="fp fp-1">
+          <app-nusuk-screen screen="home" [t]="t()" [rtl]="i18n.isRtl()" />
+        </app-phone>
+        <app-phone class="fp fp-2">
+          <app-nusuk-screen screen="prayer" [t]="t()" [rtl]="i18n.isRtl()" />
+        </app-phone>
+      </div>
+    </div>
+  }
+
+  @case ('nts') {
+    <div class="stage nts">
+      <div class="blob n1"></div>
+      <div class="blob n2"></div>
+      <span class="sawa-tag nts-tag">
+        @if (logo(); as l) {
+          <img [src]="l" alt="" width="20" height="20" />
+        } @else {
+          <span class="nts-mark"></span>
+        }
+        NTS
+      </span>
+      <div class="phones">
+        <app-phone class="fp fp-0">
+          <app-nts-screen screen="login" />
+        </app-phone>
+        <app-phone class="fp fp-1">
+          <app-nts-screen screen="home" />
+        </app-phone>
+        <app-phone class="fp fp-2">
+          <app-nts-screen screen="requests" />
+        </app-phone>
+      </div>
+    </div>
+  }
+
+  @case ('sawa') {
+    <div class="stage sawa">
+      <div class="blob b1"></div>
+      <div class="blob b2"></div>
+      <div class="blob b3"></div>
+      <span class="sawa-tag"><img src="projects/sawa/logo.png" alt="" width="20" height="18" />{{ t().sawa.strings[i18n.lang()].appName }}</span>
+      <div class="phones">
+        @if (shots().length) {
+          @for (s of shots().slice(0, 3); track s.src; let i = $index) {
+            <app-phone class="fp" [class]="'fp-' + i">
+              <img class="shot" [src]="s.src" [alt]="s.alt" loading="lazy" />
+            </app-phone>
+          }
+        } @else {
+          <app-phone class="fp fp-0">
+            <app-sawa-screen screen="explore" [lang]="i18n.lang()" [strings]="t().sawa.strings" />
+          </app-phone>
+          <app-phone class="fp fp-1">
+            <app-sawa-screen screen="chat" [lang]="i18n.lang()" [strings]="t().sawa.strings" [live]="t().sawa.chatDemo.messages" />
+          </app-phone>
+          <app-phone class="fp fp-2" [dark]="true">
+            <app-sawa-screen screen="badges" [lang]="i18n.lang()" [dark]="true" [strings]="t().sawa.strings" />
+          </app-phone>
+        }
+      </div>
+    </div>
+  }
+
+  @case ('fitness') {
+    <div class="stage fitness">
+      <div class="blob f1"></div>
+      <div class="blob f2"></div>
+      <span class="sawa-tag fit-tag"><span class="hexmark"></span>{{ t().fitness.appName }}</span>
+      <div class="phones">
+        <app-phone class="fp fp-0">
+          <app-fitness-screen screen="home" [t]="t().fitness" [rtl]="i18n.isRtl()" />
+        </app-phone>
+        <app-phone class="fp fp-1" [dark]="true">
+          <app-fitness-screen screen="live" exercise="squat" [t]="t().fitness" [rtl]="i18n.isRtl()" />
+        </app-phone>
+        <app-phone class="fp fp-2" [dark]="true">
+          <app-fitness-screen screen="report" [dark]="true" [t]="t().fitness" [rtl]="i18n.isRtl()" />
+        </app-phone>
+      </div>
+    </div>
+  }
+}
+<p class="note"><i></i>{{ note() }}</p>

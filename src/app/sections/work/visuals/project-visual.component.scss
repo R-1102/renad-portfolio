@@ -1,0 +1,216 @@
+:host {
+  position: relative;
+  display: grid;
+  height: 100%;
+}
+.stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(20px, 4vw, 48px);
+  min-height: 100%;
+  padding: clamp(28px, 4vw, 48px);
+  overflow: hidden;
+}
+.ph {
+  --pw: clamp(150px, 16vw, 200px);
+}
+.note {
+  position: absolute;
+  inset-inline-start: 18px;
+  bottom: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+  color: var(--ink-3);
+  i {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    border: 1px solid currentColor;
+  }
+}
+
+/* ---------- Sawa ---------- */
+.sawa {
+  --sp: #ff6f3c;
+  --ss: #4a90e2;
+  --sg: #7ed6a4;
+  background: color-mix(in srgb, var(--sp) 5%, var(--bg-elev));
+}
+:host-context([data-theme='dark']) .sawa {
+  background: color-mix(in srgb, var(--sp) 6%, var(--bg-elev));
+}
+.blob {
+  position: absolute;
+  width: 46%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.32;
+  animation: drift 14s ease-in-out infinite alternate;
+}
+.b1 {
+  background: var(--sp);
+  top: -10%;
+  left: 8%;
+}
+.b2 {
+  background: var(--ss);
+  bottom: -20%;
+  right: 4%;
+  animation-delay: -5s;
+}
+.b3 {
+  background: var(--sg);
+  top: 30%;
+  right: 30%;
+  width: 30%;
+  animation-delay: -9s;
+}
+@keyframes drift {
+  to {
+    transform: translate(6%, 8%) scale(1.1);
+  }
+}
+.sawa-tag {
+  position: absolute;
+  top: 18px;
+  inset-inline-start: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px 6px 8px;
+  border-radius: 99px;
+  background: var(--bg-elev);
+  box-shadow: var(--shadow);
+  font-size: 13px;
+  font-weight: 600;
+  z-index: 2;
+}
+.phones {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: clamp(340px, 34vw, 440px);
+}
+.fp {
+  --pw: clamp(130px, 13vw, 176px);
+  position: absolute;
+  transition: transform 0.9s var(--ease);
+  animation: bob 7s ease-in-out infinite;
+}
+.fp-0 {
+  transform: translateX(-78%) translateY(18px) rotate(-7deg) scale(0.9);
+  animation-delay: -2s;
+}
+.fp-1 {
+  z-index: 2;
+  --pw: clamp(150px, 15vw, 200px);
+}
+.fp-2 {
+  transform: translateX(78%) translateY(26px) rotate(7deg) scale(0.9);
+  animation-delay: -4s;
+}
+@keyframes bob {
+  50% {
+    translate: 0 -8px;
+  }
+}
+:host-context(.project:hover) .fp-0 {
+  transform: translateX(-92%) translateY(10px) rotate(-10deg) scale(0.9);
+}
+:host-context(.project:hover) .fp-2 {
+  transform: translateX(92%) translateY(18px) rotate(10deg) scale(0.9);
+}
+.shot {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- Fitness Tracker ---------- */
+.fitness {
+  background: linear-gradient(160deg, color-mix(in srgb, #2f6bff 7%, var(--bg-elev)), var(--bg-elev));
+}
+.f1 {
+  background: #2f6bff;
+  top: -14%;
+  right: 10%;
+}
+.f2 {
+  background: #22c58b;
+  bottom: -24%;
+  left: 6%;
+  width: 36%;
+  opacity: 0.22;
+}
+.fit-tag {
+  color: var(--ink);
+}
+.hexmark {
+  width: 16px;
+  height: 18px;
+  background: #2f6bff;
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+
+/* ---------- Nusuk ---------- */
+.nusuk {
+  background:
+    radial-gradient(60% 70% at 50% 0%, rgb(233 191 120 / 0.45), transparent 70%),
+    radial-gradient(50% 60% at 85% 100%, rgb(111 98 168 / 0.22), transparent 70%),
+    var(--surface);
+}
+:host-context([data-theme='dark']) .nusuk {
+  background:
+    radial-gradient(60% 70% at 50% 0%, rgb(233 191 120 / 0.22), transparent 70%),
+    radial-gradient(50% 60% at 85% 100%, rgb(111 98 168 / 0.3), transparent 70%),
+    var(--surface);
+}
+.nsk-mark {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  background: linear-gradient(160deg, #f6e3bf, #d9a95e);
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.08);
+}
+
+/* ---------- NTS ---------- */
+.nts {
+  background: linear-gradient(160deg, color-mix(in srgb, #3395d4 9%, var(--bg-elev)), var(--bg-elev));
+}
+.n1 {
+  background: #3395d4;
+  top: -16%;
+  left: 12%;
+}
+.n2 {
+  background: #99caea;
+  bottom: -24%;
+  right: 8%;
+  width: 40%;
+}
+.nts-mark {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #c9e6f8, #3395d4 60%, #2196d3);
+  box-shadow: inset 0 -5px 0 rgb(255 255 255 / 0.8);
+}
+.sawa-tag img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  border-radius: 5px;
+}
+
+@media (max-width: 640px) {
+  .stage {
+    padding: 24px 16px 44px;
+  }
+}

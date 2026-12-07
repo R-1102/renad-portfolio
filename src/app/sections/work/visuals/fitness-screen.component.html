@@ -1,0 +1,150 @@
+<div class="status" aria-hidden="true"><span dir="ltr">9:41</span><span class="sig"><i></i><i></i><i></i></span></div>
+
+@switch (screen()) {
+  @case ('welcome') {
+    <div class="welcome">
+      <div class="glow"></div>
+      <span class="hex xl"><i></i></span>
+      <p class="brand">{{ t().appName }}</p>
+      <h4>{{ ui().welcome }}</h4>
+      <p class="sub">{{ ui().welcomeSub }}</p>
+      <span class="cta">{{ ui().start }}</span>
+      <span class="ghost">{{ ui().login }}</span>
+    </div>
+  }
+
+  @case ('home') {
+    <div class="body">
+      <div class="hello">
+        <span><small>{{ ui().hello }}</small><span class="line" style="width: 5.5em"></span></span>
+        <span class="avatar"></span>
+      </div>
+      <div class="search"><span class="mag"></span>{{ ui().search }}</div>
+      <p class="h">{{ ui().programs }}</p>
+      <div class="program upper">
+        <span class="p-name">{{ ui().upper }}</span>
+        <span class="p-meta">3 · {{ t().exercises.pushup.name }}</span>
+        <svg viewBox="0 0 80 60" class="p-fig" aria-hidden="true"><path d="M20 50 L32 22 L44 50 M32 22 L32 10 M18 28 L32 24 L46 28 M18 28 L14 16 M46 28 L50 16" /><circle cx="32" cy="7" r="4" /></svg>
+      </div>
+      <div class="program lower">
+        <span class="p-name">{{ ui().lower }}</span>
+        <span class="p-meta">1 · {{ t().exercises.squat.name }}</span>
+        <svg viewBox="0 0 80 60" class="p-fig" aria-hidden="true"><path d="M22 54 L28 40 L22 30 M42 54 L36 40 L42 30 M22 30 L42 30 M32 30 L32 14 M20 20 L44 20" /><circle cx="32" cy="10" r="4" /></svg>
+      </div>
+      <p class="h">{{ ui().level }}</p>
+      <div class="levels">
+        @for (l of ui().levels; track $index) {
+          <span [class.on]="$index === level()">{{ l }}</span>
+        }
+      </div>
+    </div>
+    <ng-container *ngTemplateOutlet="nav; context: { tab: 0 }" />
+  }
+
+  @case ('workout') {
+    <div class="body">
+      <div class="ex-hero">
+        <svg [attr.viewBox]="heroBox()" class="mini-fig" aria-hidden="true">
+          @for (d of paths(); track $index) {
+            <path [attr.d]="d" />
+          }
+        </svg>
+      </div>
+      <p class="ex-name">{{ ex().name }}</p>
+      <div class="pills">
+        <span>{{ target().reps }} {{ ui().reps }}</span>
+        <span>{{ target().sets }} {{ ui().sets }}</span>
+        <span>{{ target().name }}</span>
+      </div>
+      <div class="tip">
+        <span class="tip-dot"></span>
+        <span>{{ ex().mistake }}</span>
+      </div>
+      <span class="cta block">{{ ui().startWorkout }}</span>
+    </div>
+    <ng-container *ngTemplateOutlet="nav; context: { tab: 1 }" />
+  }
+
+  @case ('live') {
+    <div class="live" [class.bad]="bad()">
+      <div class="hud">
+        <span class="hud-cell"><small>{{ ui().stage }}</small><b>{{ stage() === 'up' ? ui().up : ui().down }}</b></span>
+        <span class="hud-cell"><small>{{ ui().reps }}</small><b dir="ltr">{{ reps() }}</b></span>
+        <span class="hud-cell wrong"><small>{{ ui().wrongReps }}</small><b dir="ltr">{{ wrong() }}</b></span>
+      </div>
+      <div class="cam">
+        <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+        <svg [attr.viewBox]="viewBox()" class="skeleton" aria-hidden="true" [class.mirror]="rtl() && exercise() !== 'squat'">
+          @if (pose().floor; as f) {
+            <line x1="20" [attr.y1]="f" x2="186" [attr.y2]="f" class="floor" />
+          }
+          @for (d of paths(); track $index) {
+            <path class="bone" [style.d]="'path(&quot;' + d + '&quot;)'" [attr.d]="d" />
+          }
+          @for (j of pose().joints; track $index; let i = $index) {
+            <circle class="kp" [class.hot]="pose().hot.includes(i)" [class.head]="i === 0" [style.cx.px]="j[0]" [style.cy.px]="j[1]" [attr.cx]="j[0]" [attr.cy]="j[1]" [attr.r]="i === 0 ? 11 : 3.4" />
+          }
+        </svg>
+        <span class="verdict">
+          <i></i>{{ bad() ? ex().mistake : t().correct }}
+        </span>
+      </div>
+      <div class="set">
+        <span>{{ ui().set }} 1 {{ ui().of }} {{ target().sets }}</span>
+        <span class="track"><i [style.width.%]="(reps() / target().reps) * 100"></i></span>
+        <span dir="ltr">{{ reps() }}/{{ target().reps }}</span>
+      </div>
+    </div>
+  }
+
+  @case ('report') {
+    <div class="body">
+      <p class="title">{{ ui().report }}</p>
+      <div class="ring">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" class="r-track" /><circle cx="50" cy="50" r="42" class="r-arc" pathLength="100" /></svg>
+        <span><b dir="ltr">24</b><small>{{ ui().reps }}</small></span>
+      </div>
+      <div class="tiles">
+        <span><small>{{ ui().wrongReps }}</small><b dir="ltr">2</b></span>
+        <span><small>{{ ui().calories }}</small><b dir="ltr">31</b></span>
+        <span><small>{{ ui().time }}</small><b dir="ltr">4:12</b></span>
+      </div>
+      <div class="week">
+        @for (b of bars; track $index) {
+          <i [style.height.%]="b" [class.on]="$index === 5"></i>
+        }
+      </div>
+      <div class="row-item">
+        <span class="dot ok"></span><span class="grow">{{ t().exercises.squat.name }}</span><span dir="ltr">24</span>
+      </div>
+    </div>
+    <ng-container *ngTemplateOutlet="nav; context: { tab: 2 }" />
+  }
+
+  @case ('profile') {
+    <div class="body">
+      <p class="title">{{ ui().profile }}</p>
+      <div class="me">
+        <span class="avatar xl"></span>
+        <span class="line" style="width: 40%; margin-inline: auto"></span>
+        <span class="lvl">{{ ui().levels[level()] }}</span>
+      </div>
+      <div class="tiles">
+        <span><small>{{ ui().weight }}</small><span class="line" style="width: 70%"></span></span>
+        <span><small>{{ ui().height }}</small><span class="line" style="width: 60%"></span></span>
+        <span><small>{{ ui().age }}</small><span class="line" style="width: 40%"></span></span>
+      </div>
+      <div class="row-item"><span class="dot"></span><span class="grow line-wrap"><span class="line" style="width: 60%"></span></span></div>
+      <div class="row-item"><span class="dot"></span><span class="grow line-wrap"><span class="line" style="width: 45%"></span></span></div>
+    </div>
+    <ng-container *ngTemplateOutlet="nav; context: { tab: 3 }" />
+  }
+}
+
+<ng-template #nav let-tab="tab">
+  <nav class="bottom" aria-hidden="true">
+    @for (i of [0, 1, 2, 3]; track i) {
+      <span [class.on]="i === tab"><i [class]="'ic ic' + i"></i></span>
+    }
+  </nav>
+</ng-template>
